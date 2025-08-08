@@ -1,0 +1,712 @@
+/* Advanced Animations and Micro-interactions */
+
+/* Entrance Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Button Hover Effects */
+.btn-primary {
+  background-size: 200% 200%;
+  background-image: linear-gradient(
+    135deg,
+    #6366f1 0%,
+    #8b5cf6 25%,
+    #6366f1 50%,
+    #8b5cf6 75%,
+    #6366f1 100%
+  );
+  transition: all var(--transition-normal), background-position 0.5s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-position: 100% 0;
+  animation: gradientShift 2s ease infinite;
+}
+
+/* Ripple Effect for Buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Icon Animations */
+.icon-btn {
+  position: relative;
+}
+
+.icon-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: var(--primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all var(--transition-fast);
+  z-index: -1;
+  opacity: 0;
+}
+
+.icon-btn:hover::after {
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+}
+
+/* Theme Toggle Animation */
+.theme-toggle {
+  transition: transform var(--transition-normal);
+}
+
+.theme-toggle:hover {
+  transform: rotate(180deg) translateY(-1px);
+}
+
+.theme-toggle svg {
+  transition: all var(--transition-normal);
+}
+
+/* Message Animations */
+.message {
+  animation: fadeInUp 0.4s ease;
+}
+
+.message.user {
+  animation: fadeInRight 0.4s ease;
+}
+
+.message.ai {
+  animation: fadeInLeft 0.4s ease;
+}
+
+/* Typing Indicator Enhanced */
+.typing-indicator {
+  position: relative;
+}
+
+.typing-indicator::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(99, 102, 241, 0.1),
+    transparent
+  );
+  border-radius: 10px;
+  animation: shimmer 2s infinite;
+}
+
+/* Input Focus Animation */
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--gradient-primary);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.input-wrapper:focus-within::before {
+  opacity: 1;
+}
+
+/* Sidebar Slide Animation */
+.sidebar {
+  backdrop-filter: blur(10px);
+}
+
+.sidebar.open {
+  animation: slideInFromLeft 0.3s ease;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Modal Animations */
+.modal {
+  backdrop-filter: blur(5px);
+}
+
+.modal.open .modal-content {
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Toast Animations */
+.toast {
+  animation: toastSlideIn 0.3s ease;
+}
+
+.toast.removing {
+  animation: toastSlideOut 0.3s ease forwards;
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Loading Screen Animation */
+.loading-screen {
+  background: linear-gradient(
+    135deg,
+    var(--background) 0%,
+    var(--surface) 100%
+  );
+}
+
+.loading-spinner {
+  position: relative;
+}
+
+.loading-spinner::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border: 3px solid transparent;
+  border-top: 3px solid var(--secondary);
+  border-radius: 50%;
+  animation: spin 2s linear infinite reverse;
+}
+
+/* Welcome Message Animation */
+.welcome-message {
+  animation: fadeInUp 0.6s ease;
+}
+
+.welcome-icon {
+  animation: scaleIn 0.5s ease 0.2s both;
+}
+
+.welcome-message h2 {
+  animation: fadeInUp 0.5s ease 0.4s both;
+}
+
+.welcome-message p {
+  animation: fadeInUp 0.5s ease 0.6s both;
+}
+
+.welcome-features {
+  animation: fadeInUp 0.5s ease 0.8s both;
+}
+
+.feature {
+  transition: all var(--transition-normal);
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* API Config Animation */
+.api-config {
+  animation: fadeInDown 0.5s ease;
+}
+
+.status-indicator {
+  position: relative;
+}
+
+.status-indicator::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.3;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.connected::before {
+  animation: none;
+}
+
+/* Form Animation */
+.form-group {
+  animation: fadeInUp 0.3s ease;
+}
+
+.form-input,
+.form-select {
+  position: relative;
+}
+
+.form-input:focus,
+.form-select:focus {
+  animation: inputFocus 0.3s ease;
+}
+
+@keyframes inputFocus {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* History Item Animation */
+.history-item {
+  animation: fadeInLeft 0.3s ease;
+  transition: all var(--transition-normal);
+}
+
+.history-item:hover {
+  animation: historyItemHover 0.3s ease;
+}
+
+@keyframes historyItemHover {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Character Counter Animation */
+.char-counter {
+  transition: all var(--transition-fast);
+}
+
+.char-counter.warning {
+  animation: warningPulse 1s ease infinite;
+}
+
+.char-counter.error {
+  animation: errorShake 0.5s ease;
+}
+
+@keyframes warningPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes errorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+/* Send Button Loading Animation */
+.send-btn.loading {
+  animation: buttonLoading 2s ease infinite;
+}
+
+@keyframes buttonLoading {
+  0%,
+  100% {
+    box-shadow: var(--shadow-md);
+  }
+  50% {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+  }
+}
+
+/* Message Actions Animation */
+.message-actions {
+  transform: translateY(10px);
+  transition: all var(--transition-normal);
+}
+
+.message:hover .message-actions {
+  transform: translateY(0);
+}
+
+.message-actions .icon-btn {
+  animation: fadeInUp 0.2s ease;
+}
+
+.message-actions .icon-btn:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.message-actions .icon-btn:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* Scroll Animation */
+.chat-messages {
+  scroll-behavior: smooth;
+}
+
+/* Auto-scroll indicator */
+.auto-scroll-indicator {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(100px);
+  transition: transform var(--transition-normal);
+  z-index: 100;
+}
+
+.auto-scroll-indicator.show {
+  transform: translateY(0);
+  animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: translateY(100px) scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+  70% {
+    transform: translateY(5px) scale(0.95);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Theme Transition */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  transition: border-color 0.3s ease, background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .loading-spinner {
+    animation: none;
+    border: 3px solid var(--border);
+    border-top: 3px solid var(--primary);
+  }
+
+  .typing-indicator span {
+    animation: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --border: #000000;
+    --text-secondary: #000000;
+  }
+
+  .dark-theme {
+    --border: #ffffff;
+    --text-secondary: #ffffff;
+  }
+}
+
+/* Focus Animations */
+.icon-btn:focus,
+.btn:focus {
+  animation: focusPulse 0.3s ease;
+}
+
+@keyframes focusPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Glassmorphism Effects */
+.sidebar,
+.modal-content,
+.api-config {
+  backdrop-filter: blur(10px);
+  background: rgba(248, 250, 252, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark-theme .sidebar,
+.dark-theme .modal-content,
+.dark-theme .api-config {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Particle Animation for Background */
+.app-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+      circle at 20% 80%,
+      rgba(99, 102, 241, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(139, 92, 246, 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 40% 40%,
+      rgba(99, 102, 241, 0.05) 0%,
+      transparent 50%
+    );
+  animation: particleFloat 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes particleFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 0.8;
+  }
+}
+
+/* Stagger Animation for Multiple Elements */
+.welcome-features .feature {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.welcome-features .feature:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.welcome-features .feature:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.welcome-features .feature:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.config-content .form-group {
+  animation: fadeInUp 0.3s ease both;
+}
+
+.config-content .form-group:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.config-content .form-group:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.config-content .form-group:nth-child(3) {
+  animation-delay: 0.3s;
+}
